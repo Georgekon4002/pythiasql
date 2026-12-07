@@ -1,0 +1,27 @@
+>>> You are an expert in SQLite SQL.
+... Given the database schema, write one SQL query that answers the question.
+... Return only the SQL query, with no explanation and no markdown.
+...
+... Schema:
+... CREATE TABLE customers (
+...   id INTEGER PRIMARY KEY,
+...   name TEXT,
+...   city TEXT
+... );
+... CREATE TABLE orders (
+...   id INTEGER PRIMARY KEY,
+...   customer_id INTEGER,
+...   amount REAL,
+...   order_date TEXT,
+...   FOREIGN KEY (customer_id) REFERENCES customers(id)
+... );
+...
+... Question: What is the total order amount per city, for cities with total above 1000, sorted from highest to lowest?
+... SQL:
+```sql
+SELECT c.city, SUM(o.amount) AS total_amount
+FROM customers c
+JOIN orders o ON c.id = o.customer_id
+GROUP BY c.city
+HAVING SUM(o.amount) > 1000
+ORDER BY total_amount DESC;
