@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pythiasql"
+version = "0.1.0"
+description = "LLMSQL1 Academic Benchmarking Framework for Local Text-to-SQL (Qwen3-4B, Phi-4-mini, SQLite, PostgreSQL) — NTUA Information Management Systems"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [
+    { name = "George Konstantopoulos" },
+    { name = "Vicky" },
+]
+dependencies = [
+    "ollama>=0.6.3,<1.0.0",
+    "psycopg[binary]>=3.3.0,<4.0.0",
+    "sqlglot>=30.0.0,<32.0.0",
+    "psutil>=7.0.0,<8.0.0",
+    "PyYAML>=6.0.2,<7.0.0",
+    "pydantic>=2.10.0,<3.0.0",
+    "numpy>=2.0.0,<3.0.0",
+    "pandas>=2.2.0,<4.0.0",
+    "scipy>=1.14.0,<2.0.0",
+    "statsmodels>=0.14.4,<1.0.0",
+    "matplotlib>=3.9.0,<4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<10.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra -q"

@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: pythiasql-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PYTHIA_POSTGRES_ADMIN_USER:-postgres}
+      POSTGRES_PASSWORD: ${PYTHIA_POSTGRES_ADMIN_PASSWORD:-changeme}
+      POSTGRES_DB: ${PYTHIA_POSTGRES_DB:-Pythia}
+    ports:
+      - "${PYTHIA_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pythiasql_pgdata:/var/lib/postgresql/data
+      - ./scripts/sql/init_pythia.sql:/docker-entrypoint-initdb.d/01_init_pythia.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PYTHIA_POSTGRES_ADMIN_USER:-postgres} -d ${PYTHIA_POSTGRES_DB:-Pythia}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pythiasql_pgdata:

@@ -1,9 +1,9 @@
 # PythiaSQL — Master Development Plan & Technical Architecture
 **Assignment:** `LLMSQL1` — Comparative Evaluation of Local Text-to-SQL Generation (`Qwen3 4B`, `Phi-4-mini 3.8B`, `SQLite`, `PostgreSQL`)  
-**Institution:** National Technical University of Athens (NTUA)  
-**Team:** George & Vicky  
+**Institution:** National Technical University of Athens (NTUA) — *Information Management Systems*  
+**Team:** George (`@Georgekon4002`) & Vicky (`@VickyPoly`)  
 **Repository:** https://github.com/Georgekon4002/pythiasql  
-**Planning Date:** 7 December 2026 | **Internal Feature & Experiment Freeze:** 10 January 2027 | **Hard Submission Deadline:** 18 January 2027
+**Sprint 1 Kickoff:** 19 December 2026 | **Internal Feature & Experiment Freeze:** 14 January 2027 | **Hard Submission Deadline:** 18 January 2027
 
 ---
 
@@ -486,16 +486,16 @@ flowchart LR
 
 ---
 
-## 7. Complete Implementation Timeline (7 Dec 2026 – 18 Jan 2027)
+## 7. Complete Implementation Timeline (Recalibrated: 19 Dec 2026 – 18 Jan 2027)
 
-| Week & Dates | Milestone Goal | George's Assignments | Vicky's Assignments | Key Deliverables & Gate Checks |
+| Phase & Dates | Milestone Goal | George's Assignments (`@Georgekon4002`) | Vicky's Assignments (`@VickyPoly`) | Key Deliverables & Gate Checks |
 | :--- | :--- | :--- | :--- | :--- |
-| **Week 1**<br>7–13 Dec 2026 | **`M1`: Foundation & Speed Pilot** | `ISS-01` Repo skeleton & deps;<br>`ISS-02` Shared contracts;<br>`ISS-05` Ollama client & **10-Q speed pilot** | `ISS-03` Postgres `Pythia` setup & HW info script;<br>`ISS-04` SQLite/PG read-only adapters, DDL & `sqlglot` safety | **Gate 1 (Dec 13):** `contracts.py` frozen; DB adapters pass safety tests; 10-Q CPU speed measured (`think=False` verified). |
-| **Week 2**<br>14–20 Dec 2026 | **`M2`: Datasets & Core Agent** | `ISS-08` Zero-Shot + Self-Correction prompts & SQL extractor;<br>`ISS-09` Agent loop & `psutil` telemetry | `ISS-06` BIRD-150 & Spider-100 ingestion + `SEED=42` manifests;<br>`ISS-07` 400 Gold SQL validation;<br>`ISS-10` EX normalizer | **Gate 2 (Dec 20):** All 400 benchmark Gold SQLs verified on SQLite & PG; end-to-end 10-query dry run passes EX pipeline. |
-| **Week 3**<br>21–27 Dec 2026<br>*(Christmas Adjusted)* | **`M3`: Custom Set & Zero-Shot Runs** | `ISS-12` Resumable runner & 5x warm/cold harness (by Dec 23);<br>`ISS-13` Launch unattended Zero-Shot runs (Dec 24–27) | `ISS-11` Author & dual-dialect validate **32 Custom Complex Questions** (by Dec 23);<br>Review preliminary Zero-Shot outputs | **Gate 3 (Dec 27):** Light human load Dec 24–26 while laptop runs unattended Zero-Shot batch (`924` queries logged). |
-| **Week 4**<br>28 Dec – 3 Jan<br>*(New Year Adjusted)* | **`M4`: Self-Correction, Stats & Errors** | `ISS-14` Unattended Self-Correction + `1 cold + 5 warm` timing runs (Dec 28–30);<br>`ISS-15` Bootstrap CIs, McNemar & plots (Jan 2–3) | `ISS-16` 5-category error classifier, manual audit of failures & SQLite-vs-PG dialect report (Dec 29–30, Jan 2–3) | **Gate 4 (Jan 3):** 100% of LLM experiments finished **15 days before hard deadline**; statistical tables & error counts complete. |
-| **Week 5**<br>4–10 Jan 2027 | **`M5`: Reproducibility & Complete Draft** | Co-author Academic Report (Arch, LLM/Agent, Latency/Resource & Statistical sections) (`ISS-18`); review Docker/README | `ISS-17` Clean-clone reproducibility audit, `Dockerfile` & `README.md`;<br>Co-author Academic Report (Datasets, DB Dialects & Error Analysis) | **Gate 5 (Jan 10 — Internal Completion Target):** Feature, experiment & full report complete; clean-clone test passed. |
-| **Week 6 (Buffer)**<br>11–18 Jan 2027 | **Verification, Polish & Final Submission** | Cross-check numbers/figures vs repo logs; cut final Git tag `v1.0.0-llmsql1`; embed commit hash in report; build slides | Independent reproduction check from tagged commit; proofread report against [Instructions.pdf](file:///c:/Users/georg/Desktop/pythiasql/Instructions.pdf) rubric; build slides | **Final Submission (on or before 18 Jan 2027):** Zero last-minute experiment risk; 8 full days of contingency buffer. |
+| **Sprint 1**<br>19–22 Dec 2026 | **`M1`: Foundation & Speed Pilot** | `ISS-01` Repo skeleton & deps;<br>`ISS-02` Shared contracts;<br>`ISS-05` Ollama client & **10-Q speed pilot** | `ISS-03` Postgres `Pythia` setup & HW info script;<br>`ISS-04` SQLite/PG read-only adapters, DDL & `sqlglot` safety | **Gate 1 (Dec 22):** `contracts.py` frozen; DB adapters pass safety tests; 10-Q CPU speed measured (`think=False` vs `think=True`). |
+| **Sprint 2**<br>23–28 Dec 2026<br>*(Christmas Adjusted)* | **`M2`: Datasets & Core Agent** | `ISS-08` Zero-Shot + Self-Correction prompts & SQL extractor;<br>`ISS-09` Agent loop & `psutil` telemetry | `ISS-06` BIRD-150 & Spider-100 ingestion + `SEED=42` manifests;<br>`ISS-07` 400 Gold SQL validation;<br>`ISS-10` EX normalizer | **Gate 2 (Dec 28):** All 400 benchmark Gold SQLs verified on SQLite & PG; end-to-end 10-query dry run passes EX pipeline. |
+| **Sprint 3**<br>29 Dec – 3 Jan<br>*(New Year Adjusted)* | **`M3`: Custom `formula_1` Set & Zero-Shot Runs** | `ISS-12` Resumable runner & 5x warm/cold harness (by Dec 31);<br>`ISS-13` Launch unattended Zero-Shot runs (Jan 1–3) | `ISS-11` Author & dual-dialect validate **32 Custom Complex Questions on `formula_1`** (by Dec 31);<br>Review Zero-Shot outputs | **Gate 3 (Jan 3):** Unattended Zero-Shot batch (`928` queries) completed on canonical Ryzen 5 7430U. |
+| **Sprint 4**<br>4–9 Jan 2027 | **`M4`: Self-Correction, Stats & Errors** | `ISS-14` Unattended Self-Correction + `1 cold + 5 warm` timing runs (Jan 4–6);<br>`ISS-15` Bootstrap CIs, McNemar & plots (Jan 7–9) | `ISS-16` 5-category error classifier, manual audit of failures & SQLite-vs-PG dialect report (Jan 6–9) | **Gate 4 (Jan 9):** 100% of LLM experiments finished **9 days before hard deadline**; statistical tables & error counts complete. |
+| **Sprint 5**<br>10–14 Jan 2027 | **`M5`: Reproducibility & Complete Draft** | Co-author Academic Report (Arch, LLM/Agent, Latency/Resource & Statistical sections) (`ISS-18`); review Docker/README | `ISS-17` Clean-clone reproducibility audit on Vicky's laptop & Docker, `Dockerfile` & `README.md`;<br>Co-author Academic Report (Datasets, Dialects & Errors) | **Gate 5 (Jan 14 — Internal Completion Target):** Feature, experiment & full report complete; clean-clone test passed. |
+| **Buffer Window**<br>15–18 Jan 2027 | **Verification, Polish & Final Submission** | Cross-check numbers/figures vs repo logs; cut final Git tag `v1.0.0-llmsql1`; embed commit hash in report; build slides | Independent reproduction check from tagged commit; proofread report against [Instructions.pdf](file:///c:/Users/georg/Desktop/pythiasql/Instructions.pdf) rubric; build slides | **Final Submission (on or before 18 Jan 2027):** 4 full days of dedicated contingency & submission buffer. |
 
 ---
 
@@ -551,15 +551,11 @@ Once you approve this plan, execute these **8 concrete Sprint 1 tasks** between 
 
 ---
 
-## 10. Questions & Decisions Requiring Team Sign-Off
+## 10. Approved Team Decisions Log (Signed Off — 19 Dec 2026)
 
-### 10.1 Blocking Decisions (Needed Before Starting Sprint 1 & Creating GitHub Issues)
-1. **Improved Prompting Method Approval:** Do you approve **Self-Correction with Execution Feedback (max 1 retry with RDBMS error message)** as our primary improved method over Few-Shot and Schema Pruning?
-2. **`qwen3:4b` Thinking Mode Policy:** Do you approve running **`think=False`** at `temperature = 0` for all full-benchmark comparative runs (ensuring parity with `phi4-mini` and feasible CPU runtime), while documenting `think=False` vs `think=True` speed/accuracy on the initial 10-question pilot?
-3. **Canonical Benchmark Machine & Vicky's Specs:** Do you confirm **George's AMD Ryzen 5 7430U (16 GB RAM, NVMe SSD)** as the single canonical machine for all reported timing/resource runs, and what **OS + Python version** is Vicky currently running so we align `requirements.txt` cleanly?
-4. **Custom Dataset Target BIRD Database:** Between **`financial`** (8 tables: loans, accounts, transactions, cards, clients, districts — clean dates/numerics) and **`formula_1`** (13 tables: races, drivers, lap times, standings — rich window rankings), which BIRD database does Vicky prefer for the ≥30 custom queries?
-5. **GitHub Automation Approval:** Once you review this plan, would you like us to install/authenticate GitHub CLI (`gh`) and automatically create the **Labels, 5 Milestones, and 18 Issues** on `Georgekon4002/pythiasql` (noting whether Vicky's GitHub username should be assigned directly)?
-
-### 10.2 Optional / Non-Blocking Clarifications
-1. **Official Course Header for Report & README:** Should the final report header cite *"Information Systems Analysis and Design / Information Management Systems"* (from your brief) or *"Advanced Topics in Database Systems (9th Semester ECE NTUA)"* (currently in [README.md](file:///c:/Users/georg/Desktop/pythiasql/README.md#L2))?
-2. **Optional `think=True` Micro-Ablation:** If Week 4 finishes ahead of schedule, would you like an optional bonus section evaluating `qwen3:4b (think=True)` solely on the 32-question Custom Complex Dataset to see whether chain-of-thought helps on window functions and nested queries despite its latency cost?
+1. **Improved Prompting Method:** **Approved** — *Self-Correction with Execution Feedback (max 1 retry returning RDBMS diagnostic error)*.
+2. **`qwen3:4b` Thinking Mode Policy:** **Approved** — `think=False` and `temperature=0.0` for all main comparative runs; `think=True` vs `think=False` benchmarked in the 10-question pilot (`think=True` on Custom-32 retained only as an optional bonus if ahead of schedule).
+3. **Canonical Benchmark Workstation & Team Specs:** **Confirmed** — George's **AMD Ryzen 5 7430U (16 GB RAM, NVMe SSD, Windows 11, Python 3.14.6)** is the single canonical machine for all reported timings. Vicky's workstation (**Intel Core i5-1135G7, 8 GB RAM, Windows 11, Python 3.15.3**) is supported via `requires-python >= 3.12` and `num_ctx = 4096` KV-cache memory bounding.
+4. **Custom Dataset Target BIRD Database:** **Approved** — BIRD **`formula_1`** (≥30 dual-dialect complex queries).
+5. **GitHub Project Automation:** **Approved** — Automated via `scripts/setup_github_project.py` for `@Georgekon4002` and `@VickyPoly`.
+6. **Official Course Header:** **Confirmed** — *"Information Management Systems"* (NTUA).

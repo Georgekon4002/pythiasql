@@ -1,0 +1,72 @@
+{
+  "generated_at_utc": "2026-12-19T11:32:56.821911+00:00",
+  "hostname_role": "Canonical Benchmark Workstation (George)",
+  "cpu": {
+    "cpu_model": "AMD Ryzen 5 7430U with Radeon Graphics",
+    "architecture": "AMD64",
+    "physical_cores": 6,
+    "logical_processors": 12,
+    "simd_supported": [
+      "AVX",
+      "AVX2"
+    ]
+  },
+  "memory": {
+    "total_bytes": 16539574272,
+    "total_gb": 15.4
+  },
+  "storage": [
+    {
+      "model": "Disk&Ven_NVMe&Prod_Micron_2400_MTFD",
+      "media_type": "SSD",
+      "size_gb": 475.2
+    }
+  ],
+  "operating_system": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "runtimes": {
+    "python": "3.14.6",
+    "sqlite_library": "3.50.4",
+    "postgresql_binary": "postgres (PostgreSQL) 19.0",
+    "ollama": {
+      "version": "ollama version is 0.40.21",
+      "models": [
+        {
+          "name": "qwen3:4b-instruct",
+          "digest": "0edcdef34593",
+          "size": "2.33 GB"
+        },
+        {
+          "name": "phi4-mini:latest",
+          "digest": "78fad5d182a7",
+          "size": "2.32 GB"
+        },
+        {
+          "name": "qwen3:4b",
+          "digest": "359d7dd4bcda",
+          "size": "2.33 GB"
+        }
+      ]
+    }
+  },
+  "python_packages": {
+    "ollama": "0.6.3",
+    "psycopg": "3.3.9",
+    "psycopg-binary": "3.3.9",
+    "sqlglot": "30.41.0",
+    "psutil": "7.2.2",
+    "PyYAML": "6.0.5",
+    "pydantic": "2.14.4",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "git_head_commit": "da1476f797bf78295e8a4abc4d3854c6ae02ed35"
+}
