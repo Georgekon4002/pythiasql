@@ -1,0 +1,2 @@
+# Frozen manifests must stay byte-identical across machines (no CRLF conversion on Windows).
+data/manifests/*.json text eol=lf
